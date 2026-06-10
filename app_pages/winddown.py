@@ -10,35 +10,260 @@ def breathing_animation():
         <div class="breath-wrapper">
             <div class="breath-circle"></div>
         </div>
-        <h3 style="text-align:center;">Inhale slowly... hold... exhale gently...</h3>
+        <h3 style="text-align:center; color:#171223;">
+            Inhale slowly... hold gently... exhale completely...
+        </h3>
         """,
         unsafe_allow_html=True
     )
 
 
-def get_release_activity(stress_type):
-    if stress_type == "Racing mind":
-        return st.text_area("Brain dump: write everything running in your mind.")
-    if stress_type == "Body tension":
-        st.info("Relax your jaw, drop your shoulders, loosen your hands, and take one slow breath.")
-        return st.text_area("Where do you feel tension in your body?")
-    if stress_type == "Emotionally drained":
-        return st.text_area("What would feel kind to yourself right now?")
-    if stress_type == "Overwhelmed":
-        return st.text_input("Write only ONE thing that matters today.")
-    return st.color_picker("Choose a colour that matches your feeling.")
+def breathing_pattern(stress_level):
+    if stress_level <= 3:
+        return "Box Breathing: 4 seconds inhale → 4 hold → 4 exhale → 4 hold"
+    if stress_level <= 6:
+        return "4-7-8 Breathing: 4 seconds inhale → 7 hold → 8 exhale"
+    return "Physiological Sigh: double inhale through nose → long slow exhale"
 
 
-def create_affirmation(name, stress_type):
-    person = name if name else "You"
-    affirmations = {
-        "Racing mind": f"{person}, your thoughts can slow down. You are safe in this moment.",
-        "Body tension": f"{person}, your body is allowed to soften and rest.",
-        "Emotionally drained": f"{person}, you do not have to carry everything today.",
-        "Overwhelmed": f"{person}, one small step is enough for now.",
-        "Can't explain": f"{person}, even unnamed feelings deserve patience and care."
+def stress_analysis(stress_level, stress_type):
+    if stress_level <= 3:
+        return {
+            "title": "🌤️ Light Stress",
+            "summary": "Your stress is low, but your mind still needs a small reset to stay balanced.",
+            "meaning": "This usually means you are aware of your emotions early. A small pause can prevent stress from growing.",
+            "color": "#e9fff8"
+        }
+
+    if stress_level <= 6:
+        return {
+            "title": "🌧️ Moderate Stress",
+            "summary": "Your stress is noticeable. Your mind and body are asking for a real break.",
+            "meaning": "This usually happens when responsibilities, thoughts, and emotions start overlapping.",
+            "color": "#fff9df"
+        }
+
+    return {
+        "title": "⛈️ High Stress",
+        "summary": "Your stress level is high. You need calm, softness, and fewer demands right now.",
+        "meaning": "This may happen when your nervous system feels overloaded. The goal is not to solve everything, only to feel safer first.",
+        "color": "#ffe8f4"
     }
-    return affirmations.get(stress_type, f"{person}, you are doing better than you think.")
+
+
+def relief_suggestions(stress_level, stress_type):
+    if stress_level <= 3:
+        return {
+            "food": [
+                "Drink water or warm lemon water.",
+                "Eat a light fruit like banana, apple, or orange.",
+                "Have curd, nuts, or a simple healthy snack."
+            ],
+            "hobby": [
+                "Listen to one calm song.",
+                "Water a plant or sit near a window.",
+                "Do 5 minutes of sketching, journaling, or reading."
+            ],
+            "exercise": [
+                "Do neck and shoulder stretches.",
+                "Take a 5-minute slow walk.",
+                "Try 10 deep breaths while standing."
+            ]
+        }
+
+    if stress_level <= 6:
+        return {
+            "food": [
+                "Drink water first, then eat something light.",
+                "Choose warm food like dal rice, soup, upma, khichdi, or curd rice.",
+                "Avoid too much caffeine or spicy food for now."
+            ],
+            "hobby": [
+                "Play calming music for 10 minutes.",
+                "Write a tiny to-do list with only 3 tasks.",
+                "Watch something peaceful, not overstimulating."
+            ],
+            "exercise": [
+                "Take a 10-minute walk.",
+                "Do slow stretching for back, neck, and shoulders.",
+                "Try 4-7-8 breathing for 3 rounds."
+            ]
+        }
+
+    return {
+        "food": [
+            "Drink water slowly. Do not skip food completely.",
+            "Eat a simple comfort meal like curd rice, dal rice, soup, or soft roti.",
+            "Avoid energy drinks, excess coffee, and heavy junk food right now."
+        ],
+        "hobby": [
+            "Keep phone away for 15 minutes.",
+            "Sit in a quiet place with low light.",
+            "Listen to soft music or nature sounds without multitasking."
+        ],
+        "exercise": [
+            "Do physiological sigh breathing for 2 minutes.",
+            "Relax jaw, shoulders, hands, and stomach.",
+            "Take a slow walk only if you feel physically safe and comfortable."
+        ]
+    }
+
+
+def detox_plan(stress_level, stress_type):
+    body_plan = []
+    mind_plan = []
+
+    if stress_type == "Racing mind":
+        body_plan = [
+            "Slow your breathing before making decisions.",
+            "Move away from your screen for a few minutes.",
+            "Drink water and relax your shoulders."
+        ]
+        mind_plan = [
+            "Choose only one thought to handle first.",
+            "Do not solve everything at once.",
+            "Say: I can return to the rest later."
+        ]
+
+    elif stress_type == "Body tension":
+        body_plan = [
+            "Relax your jaw and forehead.",
+            "Drop your shoulders and unclench your hands.",
+            "Stretch your neck, back, and legs slowly."
+        ]
+        mind_plan = [
+            "Notice that your body is asking for rest.",
+            "Reduce pressure for the next 15 minutes.",
+            "Avoid rushing into another task immediately."
+        ]
+
+    elif stress_type == "Emotionally drained":
+        body_plan = [
+            "Eat something simple if you have not eaten.",
+            "Sit or lie down in a comfortable position.",
+            "Take a warm bath or wash your face."
+        ]
+        mind_plan = [
+            "Do not force motivation right now.",
+            "Let yourself be quiet without guilt.",
+            "Choose support, softness, and rest."
+        ]
+
+    elif stress_type == "Overwhelmed":
+        body_plan = [
+            "Step away from the place where you feel overloaded.",
+            "Take 5 slow breaths.",
+            "Drink water and sit upright."
+        ]
+        mind_plan = [
+            "Pick one small task only.",
+            "Break it into a 5-minute action.",
+            "Postpone non-urgent things."
+        ]
+
+    else:
+        body_plan = [
+            "Choose a quiet space.",
+            "Breathe slowly for 2 minutes.",
+            "Let your body relax without needing to explain the feeling."
+        ]
+        mind_plan = [
+            "It is okay if you cannot name the emotion.",
+            "Focus on comfort, not answers.",
+            "Let the feeling pass slowly."
+        ]
+
+    return body_plan, mind_plan
+
+
+def entertainment_suggestions(stress_level):
+    if stress_level <= 3:
+        return {
+            "novels": [
+                "The Alchemist — Paulo Coelho",
+                "Malgudi Days — R. K. Narayan",
+                "Ikigai — Héctor García and Francesc Miralles"
+            ],
+            "english_songs": [
+                "Here Comes the Sun — The Beatles",
+                "Count on Me — Bruno Mars",
+                "Better Together — Jack Johnson"
+            ],
+            "telugu_songs": [
+                "Neeve — Geetha Govindam",
+                "Inkem Inkem Inkem Kaavaale — Geetha Govindam",
+                "Samajavaragamana — Ala Vaikunthapurramuloo"
+            ],
+            "hindi_songs": [
+                "Ilahi — Yeh Jawaani Hai Deewani",
+                "Shaam — Aisha",
+                "Phir Se Ud Chala — Rockstar"
+            ]
+        }
+
+    if stress_level <= 6:
+        return {
+            "novels": [
+                "The Midnight Library — Matt Haig",
+                "Tuesdays with Morrie — Mitch Albom",
+                "The Little Prince — Antoine de Saint-Exupéry"
+            ],
+            "english_songs": [
+                "Fix You — Coldplay",
+                "Let It Be — The Beatles",
+                "Yellow — Coldplay"
+            ],
+            "telugu_songs": [
+                "Yemito — Andala Rakshasi",
+                "Oohalu Oorege Gaalanthaa — Sammohanam",
+                "Adiga Adiga — Ninnu Kori"
+            ],
+            "hindi_songs": [
+                "Kun Faya Kun — Rockstar",
+                "Agar Tum Saath Ho — Tamasha",
+                "Kabira — Yeh Jawaani Hai Deewani"
+            ]
+        }
+
+    return {
+        "novels": [
+            "The Boy, the Mole, the Fox and the Horse — Charlie Mackesy",
+            "Reasons to Stay Alive — Matt Haig",
+            "Man's Search for Meaning — Viktor Frankl"
+        ],
+        "english_songs": [
+            "Weightless — Marconi Union",
+            "Someone Like You — Adele",
+            "The Night We Met — Lord Huron"
+        ],
+        "telugu_songs": [
+            "Chitti — Jathi Ratnalu",
+            "Priyathama Priyathama — Majili",
+            "Vellipomaakey — Saahasam Swaasaga Saagipo"
+        ],
+        "hindi_songs": [
+            "Channa Mereya — Ae Dil Hai Mushkil",
+            "Tera Yaar Hoon Main — Sonu Ke Titu Ki Sweety",
+            "Zinda — Bhaag Milkha Bhaag"
+        ]
+    }
+
+
+def create_takeaway(name, stress_level, stress_type):
+    person = name if name else "You"
+
+    if stress_level <= 3:
+        return f"{person}, you noticed stress early. That awareness itself is a powerful form of self-care."
+
+    if stress_level <= 6:
+        return f"{person}, you do not need to fix the whole day. One calm step is enough right now."
+
+    return f"{person}, pause gently. You are not weak for feeling overloaded. You deserve a softer moment."
+
+
+def render_list(items):
+    for item in items:
+        st.markdown(f"- {item}")
 
 
 def render():
@@ -74,73 +299,161 @@ def render():
         )
         time_available = st.selectbox("Time available", ["3 min", "5 min", "10 min"])
         name = st.text_input("Your name optional")
-        start = st.button("Start my session →")
+        start = st.button("Start my detox →")
 
     with col2:
-        st.subheader("What this session does")
-        st.write("✅ Arrive into the present")
-        st.write("✅ Breathe with a calming visual")
-        st.write("✅ Release stress safely")
-        st.write("✅ Get a personal affirmation")
-        st.write("✅ Save your session history")
+        st.subheader("What Stress Detox gives you")
+        st.write("🫧 Breathing reset")
+        st.write("📊 Stress level analysis")
+        st.write("🍲 Food, hobby, and exercise suggestions")
+        st.write("🧘 Body + mind detox plan")
+        st.write("🎵 Songs and novel suggestions")
+        st.write("📈 Save session history")
 
     if start:
         st.session_state.active_session = True
 
     if st.session_state.get("active_session", False):
         st.markdown("---")
-        st.header("🫧 Your Cocoon Session")
+        st.header("🫧 Your Stress Detox Session")
 
-        st.markdown("### Stage 1: Arrive")
-        grounding = st.text_input("Name 3 things you can see right now")
-
-        st.markdown("### Stage 2: Breathe")
+        st.markdown("## 1. Breathe First")
+        st.write("Before trying to solve anything, allow your body to feel safe.")
         breathing_animation()
+        st.success(breathing_pattern(stress_level))
 
-        if stress_level <= 3:
-            pattern = "Box Breathing: 4 seconds in → 4 hold → 4 out → 4 hold"
-        elif stress_level <= 6:
-            pattern = "4-7-8 Breathing: 4 in → 7 hold → 8 out"
-        else:
-            pattern = "Physiological Sigh: double inhale → long slow exhale"
+        st.markdown("## 2. Stress Level Analysis")
+        analysis = stress_analysis(stress_level, stress_type)
 
-        st.success(pattern)
-
-        st.markdown("### Stage 3: Release")
-        release_text = get_release_activity(stress_type)
-
-        st.markdown("### Stage 4: Reflect")
-        if release_text:
-            st.info(f"Your stress seems connected to: **{stress_type.lower()}**. You gave it space instead of hiding it.")
-
-        st.markdown("### Stage 5: Land")
-        affirmation = create_affirmation(name, stress_type)
         st.markdown(
             f"""
-            <div class="cocoon-card">
-                <h3>🦋 Your affirmation</h3>
-                <p style="font-size:20px;">{affirmation}</p>
-                <p>You gave yourself a few minutes. That is not small.</p>
+            <div class="cocoon-card" style="background:{analysis["color"]};">
+                <h3>{analysis["title"]}</h3>
+                <p style="font-size:19px;"><b>{analysis["summary"]}</b></p>
+                <p>{analysis["meaning"]}</p>
+                <p><b>Stress type selected:</b> {stress_type}</p>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        if st.button("Save this session"):
+        st.markdown("## 3. Relief Suggestions")
+        suggestions = relief_suggestions(stress_level, stress_type)
+
+        food_col, hobby_col, exercise_col = st.columns(3)
+
+        with food_col:
+            st.markdown(
+                """
+                <div class="soft-card">
+                    <h3>🍲 Food Comfort</h3>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            render_list(suggestions["food"])
+
+        with hobby_col:
+            st.markdown(
+                """
+                <div class="soft-card">
+                    <h3>🎨 Hobby Reset</h3>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            render_list(suggestions["hobby"])
+
+        with exercise_col:
+            st.markdown(
+                """
+                <div class="soft-card">
+                    <h3>🚶 Exercise Relief</h3>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            render_list(suggestions["exercise"])
+
+        st.markdown("## 4. Body + Mind Detox Plan")
+        body_plan, mind_plan = detox_plan(stress_level, stress_type)
+
+        body_col, mind_col = st.columns(2)
+
+        with body_col:
+            st.markdown(
+                """
+                <div class="cocoon-card">
+                    <h3>💆 Body Detox</h3>
+                    <p>Simple actions to release physical stress.</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            render_list(body_plan)
+
+        with mind_col:
+            st.markdown(
+                """
+                <div class="cocoon-card">
+                    <h3>🧠 Mind Detox</h3>
+                    <p>Simple thoughts to reduce mental pressure.</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+            render_list(mind_plan)
+
+        st.markdown("## 5. Calm Takeaway + Soft Recommendations")
+        takeaway = create_takeaway(name, stress_level, stress_type)
+        entertainment = entertainment_suggestions(stress_level)
+
+        st.markdown(
+            f"""
+            <div class="cocoon-card">
+                <h3>🦋 Calm Takeaway</h3>
+                <p style="font-size:21px; font-weight:800; color:#7f5af0;">
+                    {takeaway}
+                </p>
+                <p>You gave yourself a pause. That pause can change the direction of your day.</p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        rec_col1, rec_col2 = st.columns(2)
+
+        with rec_col1:
+            st.subheader("📚 Novel Suggestions")
+            render_list(entertainment["novels"])
+
+            st.subheader("🎧 English Songs")
+            render_list(entertainment["english_songs"])
+
+        with rec_col2:
+            st.subheader("🎶 Telugu Songs")
+            render_list(entertainment["telugu_songs"])
+
+            st.subheader("🎵 Hindi Songs")
+            render_list(entertainment["hindi_songs"])
+
+        st.markdown("## 6. Save Session")
+
+        if st.button("Save this detox session"):
             st.session_state.session_history.append({
                 "time": datetime.now().strftime("%H:%M"),
                 "stress_level": stress_level,
                 "stress_type": stress_type,
-                "affirmation": affirmation
+                "takeaway": takeaway
             })
-            st.success("Session saved successfully.")
+            st.success("Stress Detox session saved successfully.")
 
     if st.session_state.session_history:
         st.markdown("---")
-        st.header("📈 Your last sessions")
+        st.header("📈 Your Stress Detox History")
 
         df = pd.DataFrame(st.session_state.session_history)
         st.dataframe(df, use_container_width=True)
 
-        fig = px.line(df, x="time", y="stress_level", markers=True, title="Stress trend")
+        fig = px.line(df, x="time", y="stress_level", markers=True, title="Stress Trend")
         st.plotly_chart(fig, use_container_width=True)
